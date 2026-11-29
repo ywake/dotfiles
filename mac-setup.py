@@ -37,11 +37,20 @@ def define_apps() -> list:
 			check=None,
 			path_override=brewed_path,
 		),
+		# アプリ、macOSの設定、Skillはywake/homeのmac.ansible.yamlで入れ、以降は毎日自動で更新される
+		# privateリポジトリを取得できるよう、先にgitの認証情報の管理ツールを入れる
+		# Skillの取得でGitHub APIの回数制限にかからないよう、ghにログインしておく
+		# launchdから入れられないsudoが要るものは、最後にターミナルでbrew bundleを実行して入れる
 		Installer(
-			title="Brewfile",
+			title="Apps and macOS settings",
 			commands=[
+				'test -n "$MAC" || { echo "MAC=<ywake/homeにあるMacのフォルダ名> を付けて実行する" >&2; exit 1; }',
 				"sudo -v",
-				"brew bundle --global"
+				"brew install ansible gh",
+				"brew install --cask git-credential-manager",
+				"gh auth status >/dev/null 2>&1 || gh auth login",
+				'ansible-pull -U https://github.com/ywake/home.git -i localhost, -e mac="$MAC" mac.ansible.yaml || true',
+				"brew bundle --global",
 			],
 			check=None,
 			path_override=brewed_path,

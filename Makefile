@@ -8,7 +8,6 @@ copy:
 	mkdir -p $(CONF_DIR) && cp -f $(REPO_DIR)/chezmoi.toml $$_
 
 sync:
-	brew bundle dump --global -f
 	chezmoi re-add
 
 apply:

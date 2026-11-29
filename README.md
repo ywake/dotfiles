@@ -29,4 +29,5 @@ chezmoi apply
 # MacOS Setup
 ```bash
 curl -OL https://l.drdng.dev/mac-setup.py
+MAC=AlmondoMac python3 mac-setup.py  # ywake/homeにあるMacのフォルダ名
 ```
